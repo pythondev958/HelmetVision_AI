@@ -1,0 +1,7 @@
+HelmetVision AI original source code is offered under GNU Affero General Public
+License, version 3 or (at your option) any later version.
+SPDX-License-Identifier: AGPL-3.0-or-later
+Full license text: https://www.gnu.org/licenses/agpl-3.0.txt
+
+The external model, libraries and footage are not licensed by this notice.
+See models/README.md for the separate educational/research-only model terms.

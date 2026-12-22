@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="HelmetVision AI — motorcycle road safety research dashboard">
+<title>HelmetVision AI | Road safety analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand"><div class="mark" aria-hidden="true">HV</div><div><strong>HelmetVision <em>AI</em></strong><small>Road safety analytics</small></div></div>
+  <nav><a href="#overview" class="selected">Overview</a><a href="#tracks">Track review</a><a href="#method">Methodology</a></nav>
+  <span class="mode" id="mode">Illustrative sample</span>
+</header>
+<main id="overview">
+  <section class="hero"><div><div class="kicker"><span class="dot"></span> SMART MOBILITY / RESEARCH POC</div><h1>Safer roads.<br><span>Smarter insights.</span></h1><p>Motorcycle movement, observed helmet use and calibrated speed estimates in one review dashboard.</p></div>
+  <div class="actions"><label class="button secondary">Import report <input id="reportInput" type="file" accept=".json,application/json" hidden></label><button class="button primary" id="csvButton">Export tracks ↓</button></div></section>
+  <div id="notice" class="notice" role="status">Illustrative sample only — the numbers below are synthetic, not YOLO results.</div>
+  <div id="error" class="error" role="alert" hidden></div>
+  <section class="metrics" aria-label="Summary metrics">
+    <article class="metric"><div><span>Total motorcycles</span><span class="mini-icon">↗</span></div><strong id="total">—</strong><small>Distinct confirmed tracks</small></article>
+    <article class="metric"><div><span>Helmet observed</span><span class="mini-icon green">✓</span></div><strong id="rate">—</strong><small id="ratedetail">Among classified tracks</small></article>
+    <article class="metric"><div><span>Mean speed estimate</span><span class="mini-icon cyan">≈</span></div><strong id="mean">—</strong><small id="speedDetail">Tracks crossing both gates</small></article>
+    <article class="metric"><div><span>Above speed reference</span><span class="mini-icon amber">!</span></div><strong id="above">—</strong><small id="reference">Not an enforcement finding</small></article>
+  </section>
+  <section class="layout">
+    <article class="panel camera">
+      <div class="panel-head"><div><h2>Traffic review</h2><p id="sourceName">Sample report · no video loaded</p></div><label class="button compact secondary">Open video <input id="videoInput" type="file" accept="video/*" hidden></label></div>
+      <div class="viewport" id="viewport">
+        <video id="video" controls playsinline preload="metadata" hidden></video>
+        <div id="placeholder" class="placeholder">
+          <canvas id="schematic" width="900" height="480" aria-label="Illustration of two road calibration gates"></canvas>
+          <div class="illustration-tag">CALIBRATION SCHEMATIC · NOT FOOTAGE</div>
+          <div class="placeholder-footer">Open your annotated MP4 to review helmet observations and movement tracks.</div>
+        </div>
+      </div>
+      <div class="camera-footer"><span><i class="statusdot green"></i>Helmet observed</span><span><i class="statusdot coral"></i>No helmet observed</span><span><i class="statusdot amber"></i>Uncertain</span><span class="right">Local inference · offline report</span></div>
+    </article>
+    <article class="panel distribution">
+      <div class="panel-head"><div><h2>Helmet observations</h2><p>Track-level classification</p></div></div>
+      <div class="ring-wrap"><div class="ring" id="ring"><div><strong id="ringTotal">—</strong><small>motorcycles</small></div></div></div>
+      <div id="helmetLegend" class="legend"></div>
+      <p class="muted fine">Helmet rate excludes uncertain tracks. An obscured head is not classified as unhelmeted.</p>
+    </article>
+    <article class="panel speed-panel">
+      <div class="panel-head"><div><h2>Estimated speed distribution</h2><p id="speedMode">Two-gate estimates</p></div></div>
+      <div class="histogram" id="histogram"></div>
+      <p class="muted fine" id="speedNote">Requires a fixed camera and known distance between gates.</p>
+    </article>
+    <article class="panel context">
+      <div class="panel-head"><div><h2>Analysis coverage</h2><p>Confidence and processing context</p></div></div>
+      <div class="coverage"><div><label>Helmet classified</label><strong id="classified">—</strong></div><div class="bar"><i id="classifiedBar"></i></div><div><label>Speed estimated</label><strong id="speedCoverage">—</strong></div><div class="bar cyan"><i id="speedBar"></i></div></div>
+      <dl id="metadata"></dl>
+      <p class="muted fine">Review uncertain and above-reference tracks manually. IDs can fragment after occlusion.</p>
+    </article>
+  </section>
+  <section class="panel track-panel" id="tracks">
+    <div class="panel-head track-header"><div><h2>Motorcycle track review</h2><p id="trackCount">Review track-level evidence</p></div><div class="filters"><label for="filter">Status</label><select id="filter"><option value="all">All tracks</option><option value="Helmet observed">Helmet observed</option><option value="No helmet observed">No helmet observed</option><option value="Uncertain">Uncertain</option><option value="fast">Above reference</option></select><label for="sort">Sort</label><select id="sort"><option value="time">First seen</option><option value="speed">Speed (high to low)</option></select></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Track</th><th>First seen</th><th>Helmet status</th><th>Evidence H / N / U</th><th>Speed estimate</th><th>Reference</th><th>Review</th></tr></thead><tbody id="trackRows"></tbody></table></div>
+  </section>
+  <section class="panel methodology" id="method"><div class="panel-head"><div><h2>How it works</h2><p>Transparent, review-first computer vision</p></div></div><div class="pipeline"><div><b>01</b><strong>Detect & track</strong><p>COCO YOLOv8n + ByteTrack</p></div><div><b>02</b><strong>Associate riders</strong><p>Explicit helmet/no-helmet evidence</p></div><div><b>03</b><strong>Estimate speed</strong><p>Two gates + video timestamps</p></div><div><b>04</b><strong>Review results</strong><p>Annotated MP4, JSON and CSV</p></div></div><div class="disclaimer">Research prototype for road-safety awareness, not automated enforcement. Camera calibration, occlusion, model accuracy and frame timing affect estimates. No plate recognition, personal identity tracking or ticket generation.</div></section>
+  <footer><span>HelmetVision AI · Research proof of concept</span><span>Built by Omar Rasheed · Python / YOLO / OpenCV</span></footer>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

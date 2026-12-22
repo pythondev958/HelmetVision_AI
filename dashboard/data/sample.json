@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "mode": "illustrative_sample",
+  "source_name": "Synthetic dashboard example",
+  "duration_s": 22,
+  "source_fps": 30,
+  "processed_frames": 330,
+  "speed_mode": "assumed_distance",
+  "calibration": {
+    "distance_m": 10,
+    "assumed": true,
+    "points": [
+      [
+        0.4,
+        0.23
+      ],
+      [
+        0.6,
+        0.23
+      ],
+      [
+        0.77,
+        0.76
+      ],
+      [
+        0.23,
+        0.76
+      ]
+    ]
+  },
+  "summary": {
+    "motorcycles": 12,
+    "helmet_observed": 7,
+    "no_helmet_observed": 3,
+    "uncertain": 2,
+    "helmet_rate_pct": 70.0,
+    "speed_measured": 10,
+    "mean_speed_kmh": 45.6,
+    "above_reference": 4,
+    "reference_speed_kmh": 50
+  },
+  "tracks": [
+    {
+      "track_id": 1,
+      "first_s": 1.35,
+      "last_s": 4.95,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 32,
+      "speed_at_s": 3.65
+    },
+    {
+      "track_id": 2,
+      "first_s": 2.7,
+      "last_s": 6.3,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 45,
+      "speed_at_s": 5.0
+    },
+    {
+      "track_id": 3,
+      "first_s": 4.05,
+      "last_s": 7.65,
+      "observations": 24,
+      "helmet_status": "No helmet observed",
+      "helmet_votes": 1,
+      "no_helmet_votes": 8,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 58,
+      "speed_at_s": 6.35
+    },
+    {
+      "track_id": 4,
+      "first_s": 5.4,
+      "last_s": 9.0,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 39,
+      "speed_at_s": 7.7
+    },
+    {
+      "track_id": 5,
+      "first_s": 6.75,
+      "last_s": 10.35,
+      "observations": 24,
+      "helmet_status": "Uncertain",
+      "helmet_votes": 1,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 6,
+      "estimated_speed_kmh": null,
+      "speed_at_s": null
+    },
+    {
+      "track_id": 6,
+      "first_s": 8.1,
+      "last_s": 11.7,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 48,
+      "speed_at_s": 10.4
+    },
+    {
+      "track_id": 7,
+      "first_s": 9.45,
+      "last_s": 13.05,
+      "observations": 24,
+      "helmet_status": "No helmet observed",
+      "helmet_votes": 1,
+      "no_helmet_votes": 8,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 66,
+      "speed_at_s": 11.75
+    },
+    {
+      "track_id": 8,
+      "first_s": 10.8,
+      "last_s": 14.4,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 25,
+      "speed_at_s": 13.1
+    },
+    {
+      "track_id": 9,
+      "first_s": 12.15,
+      "last_s": 15.75,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 51,
+      "speed_at_s": 14.45
+    },
+    {
+      "track_id": 10,
+      "first_s": 13.5,
+      "last_s": 17.1,
+      "observations": 24,
+      "helmet_status": "Uncertain",
+      "helmet_votes": 1,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 6,
+      "estimated_speed_kmh": null,
+      "speed_at_s": null
+    },
+    {
+      "track_id": 11,
+      "first_s": 14.85,
+      "last_s": 18.45,
+      "observations": 24,
+      "helmet_status": "Helmet observed",
+      "helmet_votes": 8,
+      "no_helmet_votes": 1,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 37,
+      "speed_at_s": 17.15
+    },
+    {
+      "track_id": 12,
+      "first_s": 16.2,
+      "last_s": 19.8,
+      "observations": 24,
+      "helmet_status": "No helmet observed",
+      "helmet_votes": 1,
+      "no_helmet_votes": 8,
+      "uncertain_votes": 1,
+      "estimated_speed_kmh": 55,
+      "speed_at_s": 18.5
+    }
+  ]
+}
